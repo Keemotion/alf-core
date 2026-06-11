@@ -22,18 +22,16 @@ module Alf
       default
     end
 
-    # Myrrha rules for converting to ruby literals
-    ToLispy = Myrrha::coercions do |r|
+    ToLispy = Alf::Support::CoercionRules.new do |r|
 
       # Delegate to #to_lispy if it exists
-      lispy_able = lambda{|v,rd| v.respond_to?(:to_lispy)}
-      r.upon(lispy_able) do |v,rd|
-        v.to_lispy
+      lispy_able = lambda { |value, _target_domain| value.respond_to?(:to_lispy) }
+      r.upon(lispy_able) do |value, _target_domain|
+        value.to_lispy
       end
 
-      # Let's assume to to_ruby_literal will make the job
-      r.fallback(Object) do |v, _|
-        Support.to_ruby_literal(v) rescue v.inspect
+      r.fallback(Object) do |value, _target_domain|
+        Support.to_ruby_literal(value) rescue value.inspect
       end
 
     end # ToLispy

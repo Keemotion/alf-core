@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name = "alf-core"
-  s.version = "0.17.8"
+  s.version = "0.18.0"
   s.summary = "Relational Algebra at your fingertips"
   s.description = "Alf brings the relational algebra both in Shell and in Ruby. In Shell, because\nmanipulating any relation-like data source should be as straightforward as a\none-liner. In Ruby, because I've never understood why programming languages\nprovide data structures like arrays, hashes, sets, trees and graphs but not\n_relations_... Let's stop the segregation ;-)"
   s.homepage = "http://blambeau.github.com/alf"
@@ -14,7 +14,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency("rspec", "~> 3.0")
   s.add_development_dependency("highline", "~> 1.6")
   s.add_development_dependency("ruby_cop", "~> 1.0")
-  s.add_dependency("myrrha", "~> 3.0")
+  s.add_dependency("dry-types", "~> 1.8")
   s.add_dependency("domain", "~> 1.0")
   s.add_dependency("path", "~> 2.0")
   s.add_dependency("sexpr", "~> 1.0")

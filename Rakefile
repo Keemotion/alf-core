@@ -8,4 +8,7 @@ task :default => :test
 #
 Dir["tasks/*.rake"].each do |taskfile|
   load taskfile
+
+  desc "run all tests"
+  task :all => [:unit_test, :integration_test, :regression_test]
 end

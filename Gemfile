@@ -1,7 +1,8 @@
 source 'http://rubygems.org'
 
 group :runtime do
-  gem "myrrha", "~> 3.0", github: 'Keemotion/myrrha', tag: 'v3.0.1'
+  gem 'csv', '~> 3.3.5'
+  gem "dry-types", "~> 1.8"
   gem "domain", "~> 1.0"
   gem "path", "~> 2.1.0"
   gem "sexpr", "~> 1.0"

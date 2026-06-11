@@ -18,7 +18,7 @@ variables:
   upper:
     Core
   version:
-    0.17.7
+    0.18.0
   summary: |-
     Relational Algebra at your fingertips
   description: |-
@@ -35,7 +35,7 @@ variables:
     - http://rubygems.org/gems/alf
     - http://rubydoc.info/gems/alf
   dependencies:
-    - {name: myrrha,       version: "~> 3.0",       groups: [runtime      ]}
+    - {name: dry-types,    version: "~> 1.8",       groups: [runtime      ]}
     - {name: domain,       version: "~> 1.0",       groups: [runtime      ]}
     - {name: path,         version: "~> 2.0",       groups: [runtime      ]}
     - {name: sexpr,        version: "~> 1.0",       groups: [runtime      ]}

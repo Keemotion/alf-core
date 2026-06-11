@@ -3,11 +3,13 @@ require "enumerator"
 require "stringio"
 require "set"
 require "forwardable"
+require 'date'
 require 'time'
 
 # Third party gems
+require 'domain'
+require 'dry-types'
 require "path"
 require "sexpr"
-require "myrrha"
-require 'myrrha/to_ruby_literal'
-require 'myrrha/coerce'
+
+require_relative '../support/coercions'

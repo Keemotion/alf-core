@@ -48,6 +48,7 @@ module Alf
 
     # Install all types on Alf now
     constants.each do |s|
+      next if Alf.const_defined?(s, false)
       Alf.const_set(s, const_get(s))
     end
 

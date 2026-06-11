@@ -1,6 +1,19 @@
 module Alf
   module Support
 
+    TO_RUBY_THROUGH_INSPECT = [
+      NilClass,
+      TrueClass,
+      FalseClass,
+      Integer,
+      Float,
+      String,
+      Symbol,
+      Class,
+      Module,
+      Regexp
+    ].freeze
+
     # Converts `value` to a ruby literal
     #
     # This method is provided for code generation mechanisms used by Alf in
@@ -9,8 +22,8 @@ module Alf
     #
     #     eval(to_ruby_literal(value)) == value
     #
-    # This contract is ensured by Myrrha::ToRubyLiteral for various ruby values.
-    # Myrrha delegates the job to `value.to_ruby_literal` provided this method
+    # This contract is ensured by the Alf rule set for various ruby values.
+    # It delegates the job to `value.to_ruby_literal` provided this method
     # exists. In such case, the implementation must be such that the invariant
     # above is met.
     #
@@ -23,10 +36,38 @@ module Alf
       ToRubyLiteral.apply(value)
     end
 
-    # Myrrha rules for converting to ruby literals
-    ToRubyLiteral = Myrrha::ToRubyLiteral.dup.append do |g|
-      g.coercion(Time)    {|s,_| "Time.parse('#{s.iso8601}')"     }
-      g.coercion(DateTime){|s,_| "DateTime.parse('#{s.iso8601}')" }
+    ToRubyLiteral = Alf::Support::CoercionRules.new do |g|
+      g.main_target_domain = :to_ruby_literal
+
+      g.upon(Object) do |value, _target_domain|
+        value.to_ruby_literal { throw :nextrule }
+      end
+
+      safe = lambda { |value, _target_domain| TO_RUBY_THROUGH_INSPECT.include?(value.class) }
+      g.coercion(safe) { |value, _target_domain| value.inspect }
+
+      g.coercion(Range) do |value, _target_domain|
+        if TO_RUBY_THROUGH_INSPECT.include?(value.first.class) && TO_RUBY_THROUGH_INSPECT.include?(value.last.class)
+          value.inspect
+        else
+          throw :nextrule
+        end
+      end
+
+      g.coercion(Array) do |value, _target_domain|
+        "[" + value.map { |item| g.apply(item) }.join(', ') + "]"
+      end
+
+      g.coercion(Hash) do |value, _target_domain|
+        "{" + value.map { |key, item| "#{g.apply(key)} => #{g.apply(item)}" }.join(', ') + "}"
+      end
+
+      g.coercion(Time) { |value, _target_domain| "Time.parse('#{value.iso8601}')" }
+      g.coercion(DateTime) { |value, _target_domain| "DateTime.parse('#{value.iso8601}')" }
+
+      g.fallback(Object) do |value, _target_domain|
+        "Marshal.load(#{Marshal.dump(value).inspect})"
+      end
     end
 
   end # module Support
